@@ -37,9 +37,12 @@ export default function App() {
 
   async function loadItems() {
     setLoading(true);
+    setError("");
     try {
-      setItems(await api.getItems());
+      const items = await api.getItems();
+      setItems(Array.isArray(items) ? items : []);
     } catch (e) {
+      setItems([]);
       setError(e.message);
     } finally {
       setLoading(false);
