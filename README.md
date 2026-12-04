@@ -1,240 +1,268 @@
-# Billing Agent
+# Billing Agent – Shop Billing & Inventory Management System
 
-A simple billing and inventory app for small shops. Add your products once, build a cart at the counter, record how the customer paid, and generate a bill — without spreadsheets.
+A simple and efficient billing and inventory management application designed to help small shop owners manage their products, maintain stock records, and generate customer bills from one place.
 
-**Live app:** [billing-new-agent.vercel.app](https://billing-new-agent.vercel.app)  
-**API:** [billing-new-agent.onrender.com](https://billing-new-agent.onrender.com)
+The **Billing Agent** provides a centralised way to handle everyday shop operations. Instead of maintaining product details and billing records manually, shop owners can manage inventory, process customer purchases, and keep track of transactions through an easy-to-use interface.
 
-Built with React, Express, and MongoDB. The frontend runs on Vercel and the API runs on Render.
+The application follows a full-stack architecture, with React handling the user interface, Express.js managing API requests and business logic, and MongoDB storing application data.
 
-> The API is on Render's free tier, so the first request after a quiet period can take 30–60 seconds to wake up.
+## ✨ Key Features
 
----
+- **Product Management:** Add, view, update, and delete products from the inventory.
+- **Inventory Management:** Maintain product details, pricing, and available stock.
+- **Billing & Checkout:** Generate bills by processing customer purchases.
+- **Bill Records:** Retrieve and maintain previously generated billing records.
+- **RESTful API:** Structured backend APIs for communication between the frontend and backend.
+- **Responsive Interface:** Built with React to provide a simple and user-friendly experience.
+- **Database Integration:** MongoDB with Mongoose for storing and managing application data.
 
-## What it does
+## 🛠️ Tech Stack
 
-The app is built around one flow: keep inventory up to date, sell items, and keep a record of every bill.
+| Layer | Technologies |
+|---|---|
+| Frontend | React.js, Vite |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| API Communication | REST APIs |
+| Deployment | Vercel (Frontend), Render (Backend) |
+| Version Control | Git, GitHub |
 
-- **Inventory** — add products with a name, SKU, category, price, stock, unit, tax rate, description, and optional image. Remove products you no longer sell.
-- **Cart** — add items from inventory, adjust quantities, and get warned when stock runs out.
-- **Tax and totals** — tax is calculated per item, with subtotal, tax, and grand total shown before checkout.
-- **Customer details** — name and mobile number are required on every bill.
-- **Payments** — record cash, UPI, card, or other. Cash checks out immediately; other methods ask you to confirm the payment first.
-- **Bills** — every checkout creates a numbered bill with a receipt view and a history of past bills.
-- **Stock safety** — stock is decremented atomically, and a failed checkout rolls back any stock that was already reduced.
-
-This is a single-shop tool. There is no login or multi-user support, and payments are recorded for the bill — no payment gateway is connected.
-
----
-
-## Tech stack
-
-| Layer | Stack |
-| --- | --- |
-| Frontend | React 18, Vite |
-| Backend | Node.js, Express 4 |
-| Database | MongoDB with Mongoose |
-| Hosting | Vercel (frontend), Render (backend) |
-| Database hosting | MongoDB Atlas |
-
----
-
-## Project structure
+## 📂 Project Structure
 
 ```text
-billing agent/
-├── client/                 React frontend
+Billing-Agent/
+│
+├── client/                 # React frontend application
 │   ├── src/
-│   │   ├── App.jsx         Main UI and checkout flow
-│   │   ├── api.js          API client
-│   │   └── styles.css
-│   ├── vercel.json         Vercel config (when Root Directory = client)
-│   └── .env.example
-├── server/                 Express API
-│   ├── src/
-│   │   ├── index.js        App entry, CORS, error handling
-│   │   ├── config.js       Environment config
-│   │   ├── models/         Item and Bill schemas
-│   │   └── routes/         /api/items and /api/bills
-│   └── .env.example
-├── render.yaml             Render blueprint
-└── vercel.json             Vercel config (when Root Directory = repo root)
+│   ├── public/
+│   ├── .env.example
+│   └── package.json
+│
+├── server/                 # Express backend application
+│   ├── routes/
+│   ├── models/
+│   ├── controllers/
+│   ├── .env.example
+│   └── package.json
+│
+├── vercel.json             # Vercel deployment configuration
+├── render.yaml             # Render deployment configuration
+└── README.md
 ```
 
----
+## ⚙️ Getting Started
 
-## Running locally
+Follow these steps to run the application locally.
 
 ### Prerequisites
 
-- Node.js 20 or newer
-- MongoDB running locally, or a MongoDB Atlas connection string
-- npm
+Make sure you have the following installed:
 
-### 1. Clone the repository
+- Node.js (LTS version recommended)
+- npm
+- MongoDB (local installation or MongoDB Atlas account)
+- Git
+
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/<your-username>/<your-repo>.git
-cd "<your-repo>"
+git clone <YOUR_GITHUB_REPOSITORY_URL>
+cd Billing-Agent
 ```
 
-### 2. Start the backend
+### 2. Backend Setup
+
+Navigate to the server directory:
 
 ```bash
 cd server
+```
+
+Create your environment file:
+
+```bash
 cp .env.example .env
+```
+
+Install dependencies:
+
+```bash
 npm install
+```
+
+Configure the environment variables in `server/.env` and start the backend:
+
+```bash
 npm run dev
 ```
 
-The API starts on `http://localhost:5000`. You can check it at:
+The backend API will be available at:
 
 ```text
-http://localhost:5000/api/health
+http://localhost:5000
 ```
 
-### 3. Start the frontend
+### 3. Frontend Setup
 
-Open a second terminal:
+Open another terminal and navigate to the client directory:
 
 ```bash
 cd client
+```
+
+Create the environment file:
+
+```bash
 cp .env.example .env
+```
+
+Install dependencies:
+
+```bash
 npm install
+```
+
+Start the frontend:
+
+```bash
 npm run dev
 ```
 
-Open `http://localhost:5173`. Requests to `/api` are proxied to the backend by Vite, so no CORS setup is needed for local development.
+The frontend will be available at:
 
----
-
-## Environment variables
-
-### Frontend — `client/.env`
-
-| Variable | What it does | Local value |
-| --- | --- | --- |
-| `VITE_API_URL` | API base used by the browser | `/api` |
-| `VITE_PROXY_TARGET` | Backend origin for the Vite dev proxy | `http://localhost:5000` |
-
-For production, `VITE_API_URL` must be the full backend URL, for example:
-
-```env
-VITE_API_URL=https://billing-new-agent.onrender.com/api
+```text
+http://localhost:5173
 ```
 
-Vite reads this at **build time**, so you must redeploy after changing it.
+The Vite development server proxies `/api` requests to the backend.
 
-### Backend — `server/.env`
+## 🔗 API Endpoints
 
-| Variable | What it does | Example |
-| --- | --- | --- |
-| `PORT` | Port the API listens on | `5000` |
-| `NODE_ENV` | Runtime mode | `development` |
-| `MONGODB_URI` | MongoDB connection string | `mongodb://127.0.0.1:27017/billing_agent` |
-| `CLIENT_ORIGIN` | Allowed frontend origins, comma-separated | `http://localhost:5173` |
-| `ALLOW_VERCEL_PREVIEWS` | Allow `*.vercel.app` preview URLs | `true` |
+The backend exposes the following REST API endpoints:
 
-On Render, `PORT` is set automatically. Use a MongoDB Atlas URI there — Render cannot reach your local MongoDB.
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/health` | Check backend server status |
+| GET | `/api/items` | Retrieve all inventory items |
+| POST | `/api/items` | Add a new inventory item |
+| PUT | `/api/items/:id` | Update an existing item |
+| DELETE | `/api/items/:id` | Delete an inventory item |
+| GET | `/api/bills` | Retrieve billing records |
+| POST | `/api/bills/checkout` | Process checkout and generate a bill |
 
----
+## 🔐 Environment Variables
 
-## API
+Configure the following environment variables before running or deploying the application.
 
-All routes are under `/api`.
+### Frontend – `client/.env`
 
-| Method | Route | Description |
-| --- | --- | --- |
-| `GET` | `/health` | Health check |
-| `GET` | `/items` | List active items |
-| `POST` | `/items` | Create an item |
-| `PUT` | `/items/:id` | Update an item |
-| `DELETE` | `/items/:id` | Delete an item |
-| `GET` | `/bills` | List bills, newest first |
-| `POST` | `/bills/checkout` | Validate stock, create a bill, and decrement stock |
+| Variable | Description |
+|---|---|
+| `VITE_API_URL` | Backend API base URL. Use `/api` for local development and the deployed backend API URL in production. |
+| `VITE_PROXY_TARGET` | Backend server origin used by the local Vite development proxy. |
 
-Example checkout request:
-
-```json
-{
-  "items": [{ "itemId": "66f1c2...", "qty": 2 }],
-  "customerName": "Asha Rao",
-  "customerPhone": "9876543210",
-  "paymentMethod": "upi",
-  "paymentDetails": "UPI ref 123456"
-}
-```
-
-`paymentMethod` must be one of `cash`, `upi`, `card`, or `other`.
-
----
-
-## Deployment
-
-You need three things: MongoDB Atlas for the database, Render for the API, and Vercel for the frontend. Deploy the backend first so you have its URL when configuring the frontend.
-
-### MongoDB Atlas
-
-1. Create a free cluster and a database user.
-2. Allow access from anywhere (`0.0.0.0/0`) if Render needs to connect.
-3. Copy the connection string — this becomes `MONGODB_URI`.
-
-### Backend on Render
-
-1. Create a new **Blueprint** and select this repository.
-2. `render.yaml` creates a web service from the `server/` directory.
-3. Set these environment variables:
+Example:
 
 ```env
-MONGODB_URI=mongodb+srv://...
-CLIENT_ORIGIN=https://billing-new-agent.vercel.app
+VITE_API_URL=/api
+VITE_PROXY_TARGET=http://localhost:5000
+```
+
+### Backend – `server/.env`
+
+| Variable | Description |
+|---|---|
+| `PORT` | Port on which the backend server runs. |
+| `NODE_ENV` | Application environment (`development` or `production`). |
+| `MONGODB_URI` | MongoDB connection string. |
+| `CLIENT_ORIGIN` | Allowed frontend origin or comma-separated frontend origins. |
+| `ALLOW_VERCEL_PREVIEWS` | Controls whether Vercel preview deployment URLs are allowed. |
+
+Example:
+
+```env
+PORT=5000
+NODE_ENV=development
+MONGODB_URI=your_mongodb_connection_string
+CLIENT_ORIGIN=http://localhost:5173
 ALLOW_VERCEL_PREVIEWS=true
 ```
 
-4. Deploy and confirm `https://<your-service>.onrender.com/api/health` returns `{"ok":true}`.
+**Important:** Never commit `.env` files, database credentials, or other sensitive configuration values to GitHub.
 
-### Frontend on Vercel
+## 🚀 Deployment
 
-1. Import the repository into Vercel.
-2. Keep the Root Directory as the repository root — the root `vercel.json` builds `client/`. If you prefer, set the Root Directory to `client`; the included `client/vercel.json` handles that case too.
-3. Add the environment variable:
+The application supports separate frontend and backend deployments.
+
+### Frontend Deployment – Vercel
+
+1. Push the project repository to GitHub.
+2. Log in to [Vercel](https://vercel.com/).
+3. Import your GitHub repository.
+4. Keep the repository root as the Root Directory if using the root-level `vercel.json`.
+5. Configure the production environment variable:
 
 ```env
-VITE_API_URL=https://billing-new-agent.onrender.com/api
+VITE_API_URL=https://your-backend.onrender.com/api
 ```
 
-4. Deploy. After changing this value later, trigger a new deployment — existing builds keep the old URL.
+6. Deploy the application.
 
-Both `vercel.json` files also rewrite unknown paths to `index.html`, so refreshing the app does not return a 404.
+The Vercel configuration includes a rewrite to `index.html` to support client-side routing and prevent 404 errors when refreshing application routes.
+
+Alternatively, you can configure `client/` as the Root Directory and use the included `client/vercel.json`.
+
+### Backend Deployment – Render
+
+1. Log in to [Render](https://render.com/).
+2. Select **New → Blueprint**.
+3. Connect your GitHub repository.
+4. Render uses the `render.yaml` configuration to create the backend service.
+5. Configure the required environment variables:
+
+```env
+MONGODB_URI=your_mongodb_atlas_connection_string
+CLIENT_ORIGIN=https://your-frontend.vercel.app
+```
+
+6. Deploy the backend service.
+
+Render uses the following endpoint to check the backend health:
+
+```text
+/api/health
+```
+
+Once deployment is complete, copy your Render backend URL and update `VITE_API_URL` in the Vercel project settings. Redeploy the frontend to apply the updated configuration.
+
+## 🔄 Application Workflow
+
+The application follows a straightforward full-stack workflow:
+
+1. The user interacts with the React frontend.
+2. The frontend sends HTTP requests to the Express backend.
+3. Express processes the incoming requests and executes the required application logic.
+4. Mongoose communicates with MongoDB to retrieve or update inventory and billing information.
+5. The backend returns the response to the frontend.
+6. React updates the interface based on the response.
+
+This separation of responsibilities makes the application easier to maintain, extend, and scale.
+
+## 🎯 Project Objective
+
+The main objective of Billing Agent is to simplify routine billing and inventory operations for small businesses.
+
+By bringing product management, stock tracking, and billing into a single application, the project demonstrates how a full-stack web application can solve practical business problems.
+
+It also provides hands-on implementation of frontend development, backend API design, database integration, and cloud deployment.
+
+## 👨‍💻 Developer
+
+**Abhishek Yadav**
+
+- GitHub: [Abhishek91351](https://github.com/Abhishek91351)
+- LinkedIn: [Connect with me](https://www.linkedin.com/in/abhishek-yadava/)
 
 ---
 
-## Troubleshooting
-
-**`TypeError: ... .map is not a function`**
-
-The frontend received HTML instead of JSON. `VITE_API_URL` is missing or wrong in Vercel. Set it to `https://<your-service>.onrender.com/api`, then redeploy. You can confirm the backend is healthy by opening `/api/items` directly — it should return a JSON array.
-
-**CORS error in the browser**
-
-Set `CLIENT_ORIGIN` on Render to your exact Vercel URL. Multiple origins can be comma-separated. Preview deployments are allowed automatically when `ALLOW_VERCEL_PREVIEWS=true`.
-
-**`Cannot GET /api/items`**
-
-Check that Render's Root Directory is `server` and the start command is `npm start`.
-
-**`MONGODB_URI is required` or the API exits on startup**
-
-The database connection failed. Use a MongoDB Atlas URI and make sure Render is allowed to connect.
-
-**The first request is slow**
-
-Render's free instance sleeps when idle. The first request wakes it up.
-
----
-
-## Notes
-
-- Bills are stored with a snapshot of item names, prices, and tax rates, so editing a product later does not change old bills.
-- Deleting an item removes it from inventory but keeps it on existing bills.
-- There is no authentication. Keep that in mind before exposing the app publicly with real business data.
+⭐ If you find this project useful, consider giving it a star on GitHub!
