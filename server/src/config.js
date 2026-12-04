@@ -9,7 +9,7 @@ function parseOrigins(value) {
 }
 
 export const config = Object.freeze({
-  nodeEnv: process.env.NODE_ENV || "development",
+  nodeEnv: process.env.NODE_ENV || "production",
   port: Number(process.env.PORT) || 5000,
   mongoUri: process.env.MONGODB_URI || "",
   clientOrigins: parseOrigins(
